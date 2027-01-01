@@ -1,0 +1,773 @@
+{
+  "method": "p2-random",
+  "run": 6,
+  "tests": {
+    "generated": 100,
+    "compiled": 100,
+    "valid": 100,
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0,
+    "dropped": [],
+    "compile_rate": 1.0
+  },
+  "coverage": {
+    "statement": {
+      "covered": 216,
+      "total": 235,
+      "pct": 91.91489361702128
+    },
+    "branch": {
+      "covered": 137,
+      "total": 174,
+      "pct": 78.73563218390805
+    },
+    "function": {
+      "covered": 55,
+      "total": 55,
+      "pct": 100.0
+    }
+  },
+  "uncovered": {
+    "lines": [
+      {
+        "class": "shop.PricingService",
+        "method": "calculateDiscount",
+        "line": 20
+      },
+      {
+        "class": "shop.Cart",
+        "method": "updateQuantity",
+        "line": 33
+      },
+      {
+        "class": "shop.Cart",
+        "method": "updateQuantity",
+        "line": 34
+      },
+      {
+        "class": "shop.Cart",
+        "method": "updateQuantity",
+        "line": 36
+      },
+      {
+        "class": "shop.Cart",
+        "method": "updateQuantity",
+        "line": 38
+      },
+      {
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 18
+      },
+      {
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 21
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 19
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 22
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 27
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 32
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 35
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 38
+      },
+      {
+        "class": "shop.Order",
+        "method": "setStatus",
+        "line": 89
+      },
+      {
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 18
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "placeOrder",
+        "line": 27
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "placeOrder",
+        "line": 32
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 73
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 81
+      }
+    ],
+    "branches": [
+      {
+        "class": "shop.PricingService",
+        "method": "calculateDiscount",
+        "line": 19,
+        "missed": 1,
+        "covered": 1
+      },
+      {
+        "class": "shop.PricingService",
+        "method": "calculateDiscount",
+        "line": 24,
+        "missed": 1,
+        "covered": 3
+      },
+      {
+        "class": "shop.Product",
+        "method": "<init>",
+        "line": 17,
+        "missed": 2,
+        "covered": 4
+      },
+      {
+        "class": "shop.Cart",
+        "method": "updateQuantity",
+        "line": 30,
+        "missed": 1,
+        "covered": 1
+      },
+      {
+        "class": "shop.Cart",
+        "method": "updateQuantity",
+        "line": 33,
+        "missed": 2,
+        "covered": 0
+      },
+      {
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 17,
+        "missed": 3,
+        "covered": 5
+      },
+      {
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 20,
+        "missed": 3,
+        "covered": 3
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 18,
+        "missed": 2,
+        "covered": 2
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 21,
+        "missed": 2,
+        "covered": 2
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 26,
+        "missed": 1,
+        "covered": 1
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 31,
+        "missed": 3,
+        "covered": 3
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 34,
+        "missed": 2,
+        "covered": 2
+      },
+      {
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 37,
+        "missed": 2,
+        "covered": 2
+      },
+      {
+        "class": "shop.Order",
+        "method": "setStatus",
+        "line": 88,
+        "missed": 1,
+        "covered": 1
+      },
+      {
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 8,
+        "missed": 2,
+        "covered": 4
+      },
+      {
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 17,
+        "missed": 1,
+        "covered": 3
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "<init>",
+        "line": 15,
+        "missed": 1,
+        "covered": 3
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "placeOrder",
+        "line": 26,
+        "missed": 2,
+        "covered": 2
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "placeOrder",
+        "line": 31,
+        "missed": 1,
+        "covered": 1
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 68,
+        "missed": 1,
+        "covered": 3
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 72,
+        "missed": 2,
+        "covered": 2
+      },
+      {
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 80,
+        "missed": 1,
+        "covered": 1
+      }
+    ]
+  },
+  "mutation": {
+    "total": 121,
+    "killed": 82,
+    "survived": 35,
+    "no_coverage": 4,
+    "timed_out": 0,
+    "equivalent": 1,
+    "score": 68.33333333333333,
+    "by_operator": {
+      "relational": {
+        "source": "pit",
+        "total": 28,
+        "killed": 7
+      },
+      "arithmetic": {
+        "source": "pit",
+        "total": 19,
+        "killed": 16
+      },
+      "conditional": {
+        "source": "custom",
+        "total": 31,
+        "killed": 17
+      },
+      "boolean_constant": {
+        "source": "pit",
+        "total": 2,
+        "killed": 2
+      },
+      "statement_deletion": {
+        "source": [
+          "pit",
+          "custom"
+        ],
+        "total": 41,
+        "killed": 40
+      }
+    },
+    "status_counts": {
+      "KILLED": 82,
+      "SURVIVED": 35,
+      "NO_COVERAGE": 4
+    },
+    "alive": [
+      {
+        "source": "pit",
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 31,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "92",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Product",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "44",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Product",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "46",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Product",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "48",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 81,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+        "index": "79",
+        "description": "Replaced long subtraction with addition",
+        "status": "NO_COVERAGE",
+        "operator": "arithmetic"
+      },
+      {
+        "source": "pit",
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 81,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+        "index": "81",
+        "description": "Replaced long multiplication with division",
+        "status": "NO_COVERAGE",
+        "operator": "arithmetic"
+      },
+      {
+        "source": "pit",
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 81,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+        "index": "83",
+        "description": "Replaced long division with multiplication",
+        "status": "NO_COVERAGE",
+        "operator": "arithmetic"
+      },
+      {
+        "source": "pit",
+        "class": "shop.OrderService",
+        "method": "placeOrder",
+        "line": 31,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "64",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Cart",
+        "method": "addItem",
+        "line": 17,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "6",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Cart",
+        "method": "putItem",
+        "line": 41,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "6",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Cart",
+        "method": "updateQuantity",
+        "line": 26,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "4",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "29",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "36",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 20,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "51",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 20,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "55",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 8,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "6",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 8,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "10",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 11,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "24",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 14,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "38",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 23,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "96",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.PricingService",
+        "method": "calculateDiscount",
+        "line": 10,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "6",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.PricingService",
+        "method": "calculateDiscount",
+        "line": 19,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "49",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.PricingService",
+        "method": "calculateDiscount",
+        "line": 24,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "80",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "pit",
+        "class": "shop.PricingService",
+        "method": "calculateDiscount",
+        "line": 24,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "index": "85",
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "operator": "relational"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Coupon.java:17:26:conditional",
+        "description": "|| -> && (column 26)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Coupon.java:17:40:conditional",
+        "description": "|| -> && (column 40)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 20,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Coupon.java:20:26:conditional",
+        "description": "|| -> && (column 26)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Coupon",
+        "method": "<init>",
+        "line": 20,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Coupon.java:20:45:conditional",
+        "description": "|| -> && (column 45)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 18,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Order.java:18:24:conditional",
+        "description": "|| -> && (column 24)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 21,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Order.java:21:27:conditional",
+        "description": "|| -> && (column 27)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 31,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Order.java:31:33:conditional",
+        "description": "|| -> && (column 33)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 31,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Order.java:31:49:conditional",
+        "description": "|| -> && (column 49)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 34,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Order.java:34:26:conditional",
+        "description": "|| -> && (column 26)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Order",
+        "method": "<init>",
+        "line": 37,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Order.java:37:31:conditional",
+        "description": "|| -> && (column 31)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.OrderService",
+        "method": "placeOrder",
+        "line": 26,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/OrderService.java:26:26:conditional",
+        "description": "|| -> && (column 26)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 72,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/OrderService.java:72:43:conditional",
+        "description": "|| -> && (column 43)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.OrderService",
+        "method": "cancelOrder",
+        "line": 81,
+        "mutator": "statement_deletion",
+        "index": "src/main/java/shop/OrderService.java:81:17:statement_deletion",
+        "description": "delete refund = (order.getSubtotal() - order.getDiscount()) * 80 / 100; (column 17)",
+        "status": "NO_COVERAGE",
+        "operator": "statement_deletion"
+      },
+      {
+        "source": "custom",
+        "class": "shop.Product",
+        "method": "<init>",
+        "line": 17,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/Product.java:17:44:conditional",
+        "description": "|| -> && (column 44)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      },
+      {
+        "source": "custom",
+        "class": "shop.ShippingCalculator",
+        "method": "calculate",
+        "line": 8,
+        "mutator": "conditional",
+        "index": "src/main/java/shop/ShippingCalculator.java:8:48:conditional",
+        "description": "|| -> && (column 48)",
+        "status": "SURVIVED",
+        "operator": "conditional"
+      }
+    ]
+  },
+  "time": {
+    "generation_s": 0.1593786999983422,
+    "execution_s": 208.9963028000202
+  },
+  "llm": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "model": "",
+    "effort": ""
+  }
+}

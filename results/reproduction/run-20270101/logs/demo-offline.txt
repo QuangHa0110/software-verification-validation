@@ -1,0 +1,149 @@
+
+Bước 1/10 — Giới thiệu chương trình giỏ hàng và thanh toán
+# Đặc tả giỏ hàng và thanh toán · M1
+
+Bộ tài liệu này là hợp đồng chung của `subject/`, `reference/` và bộ test P1 trên Java 17. Người viết P1 lấy giá trị kỳ vọng từ các quy tắc và ví dụ dưới đây. Khung Java ở M1 chỉ phục vụ biên dịch.
+
+| Khi cần tra | Tài liệu |
+|---|---|
+| Tên kiểu, phạm vi truy cập, chữ ký, hằng số | [API đóng băng](api.md) |
+| Sản phẩm, mã giảm giá, dòng hàng, đơn hàng, enum và ngoại lệ | [Kiểu dữ liệu](domain.md) |
+| Thứ tự dòng, giới hạn số lượng, tổng tiền và khối lượng | [Giỏ hàng](cart.md) |
+| Điều kiện áp dụng mã và số tiền giảm | [Giảm giá](pricing.md) |
+| Vùng giao, ngưỡng miễn phí và phụ phí khối lượng | [Vận chuyển](shipping.md) |
+| Đặt, trả tiền, giao, hủy và hoàn tiền | [Vòng đời đơn hàng](order.md) |
+| Tình huống và kết quả cần phân biệt trong P1 | [Bảng nhánh](branches.md) |
+| Quyết định bổ sung để hai bản cài đặt dùng cùng cách hiểu | [Sổ câu hỏi](open-questions.md) |
+
+
+
+Bước 2/10 — Sinh test JUnit bằng LLM
+Archive <REPO_ROOT>\results\llm-logs\p3-direct-llm\run-01\calls.jsonl: direct, gpt-6.2-astra
+<REPO_ROOT>\test-suites\p3-direct-llm\run-01 {'generated': 30, 'compiled': 30, 'passed_reference': 30, 'valid': 30, 'compile_rate': 1.0, 'oracle_correct_rate': 1.0, 'dropped': []}
+package shop;
+
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
+import java.time.*;
+import java.util.*;
+
+public class P3_001Test {
+
+    @Test
+    void enumValuesPreserveDeclarationOrderAndReturnIndependentArrays() {
+        Region[] regions = Region.values();
+        CouponType[] types = CouponType.values();
+        OrderStatus[] statuses = OrderStatus.values();
+        regions[0] = Region.REMOTE;
+        types[0] = CouponType.FIXED;
+        statuses[0] = OrderStatus.CANCELLED;
+
+        assertArrayEquals(new Region[] {
+            Region.INNER_CITY, Region.SUBURB, Region.PROVINCE, Region.REMOTE
+        }, Region.values());
+        assertArrayEquals(new CouponType[] {
+            CouponType.PERCENT, CouponType.FIXED
+        }, CouponType.values());
+        assertArrayEquals(new OrderStatus[] {
+            OrderStatus.PENDING, OrderStatus.PAID, OrderStatus.SHIPPED, OrderStatus.CANCELLED
+        }, OrderStatus.values());
+    }
+}
+
+
+Bước 3/10 — Chạy bộ P3 bằng JUnit
+JUnit {'tests': 101, 'failures': 0, 'errors': 0, 'skipped': 0, 'failed_tests': []}
+<REPO_ROOT>\.work\demo\reports\direct\index.html
+
+Bước 4/10 — Đọc báo cáo coverage ban đầu của P3
+statement: 235/235 (100.00%)
+branch: 174/174 (100.00%)
+function: 55/55 (100.00%)
+
+Bước 5/10 — Chuyển sang smoke và chỉ ra nhánh chưa phủ
+JUnit {'tests': 17, 'failures': 0, 'errors': 0, 'skipped': 0, 'failed_tests': []}
+<REPO_ROOT>\.work\demo\reports\smoke\index.html
+statement: 219/235 (93.19%)
+branch: 129/174 (74.14%)
+function: 55/55 (100.00%)
+shop.PricingService.calculateDiscount
+  8:
+  9:     public long calculateDiscount(long subtotal, Coupon coupon, LocalDate today) {
+  10:         if (subtotal < 0 || today == null) {  // branches covered=3 missed=1
+  11:             throw new IllegalArgumentException("Invalid subtotal or date");
+  12:         }
+  ...
+  22:         if (coupon.getType() == CouponType.PERCENT) {
+  23:             long discount = subtotal * coupon.getValue() / 100;
+  24:             if (coupon.getMaxDiscount() > 0 && discount > coupon.getMaxDiscount()) {  // branches covered=2 missed=2
+  25:                 return coupon.getMaxDiscount();
+  26:             }
+
+shop.Product.<init>
+  9:
+  10:     public Product(String id, String name, long price, int weightGrams, int stock) {
+  11:         if (id == null || id.trim().isEmpty()) {  // branches covered=3 missed=1
+  12:             throw new IllegalArgumentException("Missing product ID");
+  13:         }
+
+Bước 6/10 — Đưa phản hồi coverage vào vòng lặp P4
+python tools/generate_p4.py --run 1 --demo --start-suite test-suites/smoke --offline
+Offline: <REPO_ROOT>\results\llm-logs\p4w-coverage-guided\run-01\calls.jsonl (P4w run-01)
+Replay p4w-coverage-guided-iteration-1 (gemini-3.8-flash-low)
+iteration 1: statement_pct=93.19 -> 94.47, branch_pct=74.14 -> 76.44, kept_tests=4
+Replay p4w-coverage-guided-iteration-2 (gemini-3.8-flash-low)
+iteration 2: statement_pct=94.47 -> 94.89, branch_pct=76.44 -> 77.59, kept_tests=2
+p4-coverage-guided run-01: 2 iterations, stop=max_iterations, final={'statement_pct': 94.8936170212766, 'branch_pct': 77.58620689655173}
+
+Bước 7/10 — Chạy lại JUnit và so coverage với smoke
+JUnit {'tests': 23, 'failures': 0, 'errors': 0, 'skipped': 0, 'failed_tests': []}
+<REPO_ROOT>\.work\demo\reports\after\index.html
+Smoke ban đầu
+statement: 219/235 (93.19%)
+branch: 129/174 (74.14%)
+function: 55/55 (100.00%)
+Smoke + test P4 giữ lại
+statement: 223/235 (94.89%)
+branch: 135/174 (77.59%)
+function: 55/55 (100.00%)
+
+Bước 8/10 — Đọc kết quả mutation testing
+<REPO_ROOT>\results\comparison\raw\p3-direct-llm\run-01.json
+{'total': 121, 'killed': 120, 'equivalent': 1, 'score': 100.0}
+relational {'source': 'pit', 'total': 28, 'killed': 27}
+arithmetic {'source': 'pit', 'total': 19, 'killed': 19}
+conditional {'source': 'custom', 'total': 31, 'killed': 31}
+boolean_constant {'source': 'pit', 'total': 2, 'killed': 2}
+statement_deletion {'source': ['pit', 'custom'], 'total': 41, 'killed': 41}
+
+Bước 9/10 — So sánh các phương pháp
+<REPO_ROOT>\results\comparison\summary.md
+| Method | Metric | Unit | n | Mean | Std (ddof=1) | Median | IQR | Min | Max |
+| `p1-manual` | Branch coverage (`branch_pct`) | % | 1 | 100.0000 | — | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p1-manual` | Mutation score (`mutation_score`) | % | 1 | 99.1667 | — | 99.1667 | 0.0000 | 99.1667 | 99.1667 |
+| `p2-random` | Branch coverage (`branch_pct`) | % | 10 | 76.7816 | 3.1502 | 77.0115 | 2.7299 | 71.2644 | 81.6092 |
+| `p2-random` | Mutation score (`mutation_score`) | % | 10 | 64.3333 | 4.4061 | 62.5000 | 7.0833 | 58.3333 | 70.8333 |
+| `p3-direct-llm` | Branch coverage (`branch_pct`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p3-direct-llm` | Mutation score (`mutation_score`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4-coverage-guided` | Branch coverage (`branch_pct`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4-coverage-guided` | Mutation score (`mutation_score`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4b-mutation-feedback` | Branch coverage (`branch_pct`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4b-mutation-feedback` | Mutation score (`mutation_score`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p3r-spec-only` | Branch coverage (`branch_pct`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p3r-spec-only` | Mutation score (`mutation_score`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4r-coverage-guided` | Branch coverage (`branch_pct`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4r-coverage-guided` | Mutation score (`mutation_score`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4br-mutation-feedback` | Branch coverage (`branch_pct`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p4br-mutation-feedback` | Mutation score (`mutation_score`) | % | 10 | 100.0000 | 0.0000 | 100.0000 | 0.0000 | 100.0000 | 100.0000 |
+| `p3w-weak-llm` | Branch coverage (`branch_pct`) | % | 10 | 99.6552 | 0.9067 | 100.0000 | 0.0000 | 97.1264 | 100.0000 |
+| `p3w-weak-llm` | Mutation score (`mutation_score`) | % | 10 | 95.0000 | 2.6644 | 96.2500 | 3.5417 | 90.0000 | 97.5000 |
+| `p4w-coverage-guided` | Branch coverage (`branch_pct`) | % | 10 | 99.9425 | 0.1817 | 100.0000 | 0.0000 | 99.4253 | 100.0000 |
+| `p4w-coverage-guided` | Mutation score (`mutation_score`) | % | 10 | 95.0000 | 2.6644 | 96.2500 | 3.5417 | 90.0000 | 97.5000 |
+| `p4bw-mutation-feedback` | Branch coverage (`branch_pct`) | % | 10 | 99.9425 | 0.1817 | 100.0000 | 0.0000 | 99.4253 | 100.0000 |
+| `p4bw-mutation-feedback` | Mutation score (`mutation_score`) | % | 10 | 98.5000 | 0.3514 | 98.3333 | 0.0000 | 98.3333 | 99.1667 |
+
+Bước 10/10 — Hạn chế và đóng góp
+P3 chạm trần trên module shop. Smoke minh họa cơ chế phản hồi. So sánh thực nghiệm dùng các run ghép cặp ở M5.
+Đóng góp: oracle độc lập, bộ lọc test, phản hồi JaCoCo/PIT và dữ liệu tái lập.

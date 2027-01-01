@@ -1,0 +1,115 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ---------------------------< vn.svv:subject >---------------------------
+[INFO] Building subject 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ subject ---
+[INFO]
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ subject ---
+[INFO] argLine set to -javaagent:<M2_REPO>\\org\\jacoco\\org.jacoco.agent\\0.8.14\\org.jacoco.agent-0.8.14-runtime.jar=destfile=<REPO_ROOT>\\subject\\target\\jacoco.exec
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ subject ---
+[INFO] skip non existing resourceDirectory <REPO_ROOT>\subject\src\main\resources
+[INFO]
+[INFO] --- compiler:3.14.1:compile (default-compile) @ subject ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 14 source files with javac [debug release 17] to target\classes
+[INFO]
+[INFO] --- build-helper:3.6.1:add-test-source (add-suite-tests) @ subject ---
+[INFO] Test Source directory: <REPO_ROOT>\test-suites\bo-sung added.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ subject ---
+[INFO] skip non existing resourceDirectory <REPO_ROOT>\subject\src\test\resources
+[INFO]
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ subject ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\test-classes
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ subject ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running shop.CartWeightOverflowTest
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.183 s <<< FAILURE! -- in shop.CartWeightOverflowTest
+[ERROR] shop.CartWeightOverflowTest.rejectedOverweightOrderLeavesStockAndCartUntouched -- Time elapsed: 0.080 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at shop.CartWeightOverflowTest.rejectedOverweightOrderLeavesStockAndCartUntouched(CartWeightOverflowTest.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] shop.CartWeightOverflowTest.overflowedTotalWeightMustNotBypassShippingLimit -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at shop.CartWeightOverflowTest.overflowedTotalWeightMustNotBypassShippingLimit(CartWeightOverflowTest.java:32)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] Running shop.PricingOverflowTest
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.027 s <<< FAILURE! -- in shop.PricingOverflowTest
+[ERROR] shop.PricingOverflowTest.discountJustBeyondIntermediateMultiplicationLimit -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <92233720368547758> but was: <-92233720368547758>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:161)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:632)
+	at shop.PricingOverflowTest.discountJustBeyondIntermediateMultiplicationLimit(PricingOverflowTest.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] shop.PricingOverflowTest.cappedDiscountStillUsesCapBeyondIntermediateMultiplicationLimit -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <10000> but was: <-92233720368547758>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:161)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:632)
+	at shop.PricingOverflowTest.cappedDiscountStillUsesCapBeyondIntermediateMultiplicationLimit(PricingOverflowTest.java:31)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO]
+[INFO] Results:
+[INFO]
+[ERROR] Failures:
+[ERROR]   CartWeightOverflowTest.overflowedTotalWeightMustNotBypassShippingLimit:32 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   CartWeightOverflowTest.rejectedOverweightOrderLeavesStockAndCartUntouched:43 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   PricingOverflowTest.cappedDiscountStillUsesCapBeyondIntermediateMultiplicationLimit:31 expected: <10000> but was: <-92233720368547758>
+[ERROR]   PricingOverflowTest.discountJustBeyondIntermediateMultiplicationLimit:25 expected: <92233720368547758> but was: <-92233720368547758>
+[INFO]
+[ERROR] Tests run: 6, Failures: 4, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.101 s
+[INFO] Finished at: 2027-01-01T22:26:59+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project subject: There are test failures.
+[ERROR]
+[ERROR] See <REPO_ROOT>\subject\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
