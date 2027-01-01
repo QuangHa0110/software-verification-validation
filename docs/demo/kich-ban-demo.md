@@ -73,3 +73,25 @@ Lệnh thứ hai dừng chờ Enter giữa các bước. Thêm `--no-pause` đ�
 **Mục tiêu.** Giải thích vì sao trần của P3 giới hạn kết luận về phản hồi. **Lệnh** `& $py experiments/scripts/demo.py --step 10`
 
 **Quan sát.** Kết luận tách minh họa smoke khỏi thực nghiệm M5, nêu vai trò của oracle, bộ lọc và quy trình tái lập. **Dự phòng.** Dùng các slide cuối của `docs/demo/slides.md` cùng bảng M5 đã lưu.
+
+### Demo bổ sung · Cùng kết quả nhưng cùng sai đặc tả
+
+Trên nhánh có [`PricingOverflowTest.java`](../../test-suites/bo-sung/PricingOverflowTest.java), chạy hai lệnh sau từ gốc repo trong PowerShell. Đây là bộ tái hiện lỗi chạy riêng, không phải test P3 hay một bước của demo offline.
+
+```powershell
+$suite = (Resolve-Path 'test-suites/bo-sung').Path
+mvn.cmd -B -f subject/pom.xml clean test -Psuite "-Dsuite.dir=$suite" '-Dtest=PricingOverflowTest'
+mvn.cmd -B -f reference/pom.xml clean test -Psuite "-Dsuite.dir=$suite" '-Dtest=PricingOverflowTest'
+```
+
+Theo [đặc tả giảm giá](../spec/pricing.md), với mã 16%, cần tính phần trăm rồi áp mức giảm tối đa (nếu có). Trong bảng, `L = Long.MAX_VALUE / 16` là ngưỡng lớn nhất mà phép nhân trung gian với 16 chưa tràn.
+
+| Ca | Đầu vào | Kỳ vọng (VND) | Quan sát trên cả hai bản (VND) |
+|---|---|---:|---:|
+| Đối chứng | Tạm tính `L`, không áp trần | `92_233_720_368_547_757` | `92_233_720_368_547_757` |
+| Vượt ngưỡng | Tạm tính `L + 1`, không áp trần | `92_233_720_368_547_758` | `-92_233_720_368_547_758` |
+| Vượt ngưỡng, có trần | Tạm tính `L + 1`, trần 10.000 | `10_000` | `-92_233_720_368_547_758` |
+
+**Điểm cần chiếu.** Cả hai lần chạy có `Tests run: 3, Failures: 2, Errors: 0, Skipped: 0`. Maven báo `BUILD FAILURE` vì assertion phát hiện sai kết quả, không phải vì không biên dịch được. Hai bản cùng nhân bằng `long` trước khi chia nên cùng bị tràn, dù kết quả cuối đúng vẫn biểu diễn được bằng `long`.
+
+**Cách diễn giải khi bảo vệ.** Qua `reference` là bằng chứng về sự nhất quán, không chứng minh con số đúng theo đặc tả. Ca này không bổ sung số liệu precision/recall cho M5. Nếu đo hai chỉ số đó trên một tập phiên bản đúng–lỗi nhỏ đã xác minh, cần báo số ca thực tế và giới hạn kết luận trong tập đã đo.
